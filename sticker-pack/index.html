@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pack de stickers · Sticker Whatsapp Android</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: radial-gradient(circle at 30% 0%, #1d3a2f, #07100d 60%);
+      color: #eafff5; font-family: system-ui, -apple-system, sans-serif; padding: 24px; }
+    main { width: 100%; max-width: 430px; background: rgba(10, 25, 20, .88);
+      border: 1px solid #2f6f57; border-radius: 24px; padding: 26px 22px; }
+    h1 { margin: 0 0 8px; font-size: 22px; letter-spacing: .04em; }
+    p { color: #a8c9bb; line-height: 1.55; font-size: 14px; }
+    a.btn { display: block; text-align: center; text-decoration: none; font-weight: 700;
+      background: #2ee08a; color: #04120b; padding: 15px; border-radius: 14px;
+      margin-top: 16px; }
+    a.secondary { background: transparent; color: #7ff0b6; border: 1px solid #2f6f57; }
+    code { color: #7ff0b6; word-break: break-all; font-size: 12px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Pack de stickers</h1>
+  <p id="msg">Abriendo Sticker Whatsapp Android…</p>
+  <a id="open" class="btn hidden" href="#">Abrir en la app</a>
+  <a class="btn secondary" href="https://github.com/Dujani/STICKER-ANDROID-APK">
+    Descargar / ver la app
+  </a>
+  <p id="fallback" class="hidden">Si la app no se abre, instálala desde GitHub y vuelve a tocar el enlace.
+    También puedes copiar el enlace del pack y abrirlo desde la app.</p>
+  <p id="url" class="hidden"><code></code></p>
+</main>
+<script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var url = params.get('url');
+    if (!url) {
+      document.getElementById('msg').textContent =
+        'Este enlace no contiene un pack válido. Pide un enlace nuevo.';
+      return;
+    }
+    var custom = 'stickerapp://pack?url=' + encodeURIComponent(url);
+    var open = document.getElementById('open');
+    open.href = custom;
+    open.classList.remove('hidden');
+    document.getElementById('url').classList.remove('hidden');
+    document.querySelector('#url code').textContent = url;
+    document.getElementById('fallback').classList.remove('hidden');
+    setTimeout(function () { location.href = custom; }, 250);
+    setTimeout(function () {
+      document.getElementById('msg').textContent =
+        'No se pudo abrir la app automáticamente.';
+    }, 2200);
+  })();
+</script>
+</body>
+</html>

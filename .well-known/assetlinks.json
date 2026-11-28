@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dujani.soundsticker",
+      "sha256_cert_fingerprints": [
+        "C6:D5:75:EE:E6:EB:56:FF:E6:D8:CB:3D:36:FF:EE:38:FC:86:AF:9B:CB:BE:50:E3:93:5C:1E:80:36:57:27:DA"
+      ]
+    }
+  }
+]
